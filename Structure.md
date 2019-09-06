@@ -1,58 +1,79 @@
-# About the psidex system
+# General Structure
+A standard psidex repository looks something like this:
 
-The psidex system has a few features, like:
-* A decentralised repository system, where the package authors are also the repo maintainers(of their own packages).
-* Schemes can be added to psiman, depending on the repo host. You might even be able to use non-conventional methods (like Google Drive) to host repos in this system!
-* Their repos/packages appear as minimal entries to the main index.json file. From there, psiman will seek out the package through the listings.
-* Easy package management, where entries for dependencies/description/author are stored in one file.
-For an example of the main index.json file in the [psidex](https://github.com/sn3ksoftware/psidex) repo, here it is (copied from ywangd’s spec):
+```
+.                                  
+├── index.json                                    
+├── json                           
+│   ├── foo.json                                
+│   ├── bar.json                           
+│   └── baz.json                                 
+└── packages                                      
+    ├── rolling                                   
+    │   └── foo.zip                            
+    └── stable                            
+        ├── bar.zip                     
+        └── baz.zip
+```
+
+(For convenience, json files are stored under the `json` folder, and packages seperated into `rolling` and `stable` branches.)
+
+## index.json
+
+The Main Index File (`index.json`), is a list of all available packages in the repository:
+
 ```json
 {
-    "meta_version": "1.0",
-    "name": "Pythonista Script Index",
-    "website": "https://github.com/...",
-
+    "meta_version": "1.0.0",
+    "name": "1337boi's server",
+    "website": "https://github.com/1337boi/placeholder-index",
     "scripts": {
-        "A_script": {
-            "meta_url": "https://github.com/person/repo/info.json",
+        "foo": {
+            "meta_url": "https://raw.githubusercontent.com/1337boi/placeholder-index/master/json/foo.json",
+            "type": "script",
+            "branch": "stable"
         },
-
-        "B_script": {
-            "meta_url": "https://github.com/someone/somerepo/info.json#B_script",
+        "bar": {
+            "meta_url": "https://raw.githubusercontent.com/1337boi/placeholder-index/master/json/bar.json",
+            "type": "script",
+            "branch": "stable"
+        },
+        "baz": {
+            "meta_url": "https://raw.githubusercontent.com/1337boi/placeholder-index/master/json/baz.json",
+            "type": "script",
+            "branch": "stable"
         }
     }
-    
 }
 ```
-`meta_version` contains the version number (set according to semantic versioning) of the main index file;
-and `meta_url` containing the location of the script sub-index file (for every script entry).
-This way, part of the repo management is pushed to the package authors, making it easier to update
-their packages regularly.
 
-Then, there is the Script sub-index file (package/script.json):
+`meta_version` represents the version of the index, `scripts` is a dictionary of packages, and the rest of the top-level keys are self-explanatory.
+
+`meta_url` contains a direct(i.e, raw) URL to the definition file for that package.
+
+Note that each package has a `type` and a `branch`; this makes it easier to search for packages. Both keys are optional as your repository may only contain one branch, and psilib will default to installing packages to the script-folder if the type is not specified.
+
+## script.json
+
+What a Script Definition File should look like (`script.json`):
+
 ```json
 {
-    "meta_version": "1.0",  
-    "name": "An awesome script",
-    "author": "First Last",
-    "email": "email@test.com",
-    "website": "https://...",
-    "description": "he is too awesome",
-
-    "releases": [ 
-        {
-            "version": "1.0", 
-            "url": "https://.../a_script.py"
-        },
-
-        {
-            "version": "2.0", 
-            "url": "https://.../a_script.zip”
-        },
-    ]
+    "meta_version": "1.0.1",
+    "name": "foo",
+    "type": "script",
+    "branch": "stable",
+    "author": "1337boi",
+    "email": "1337boi@gmail.com",
+    "website": "https://github.com/1337boi",
+    "description": "some placeholder text",
+    "releases": {
+        "1.0.0": {
+            "url": "https://raw.githubusercontent.com/1337boi/placeholder-index/master/packages/stable/foo.zip"
+        }
+    }
 }
 ```
-As you can see, there is _vastly_ more infomation stored here.
-This includes more info on a specific package (author, desc., versions available, etc.)
-Also note that this script sub-index also has a semantic version number(for the json file), which allows for
-parsing to be done diffrently based on the version number.
+
+Most of the fields here are self-explanatory, except for `releases`.
+It contains a dictionary of releases for that package, sorted by semantic version, as well as direct download links to the package itself.
