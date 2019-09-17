@@ -1,0 +1,2 @@
+# Templates
+If you just want to start a psidex repository as soon as possible, just clone [this repository](https://github.com/sn3ksoftware/psidex_template) and rename it as you like. Also, you should replace the placeholder text in the repo. 
