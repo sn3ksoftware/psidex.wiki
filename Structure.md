@@ -67,13 +67,54 @@ What a Script Definition File should look like (`script.json`):
     "email": "1337boi@gmail.com",
     "website": "https://github.com/1337boi",
     "description": "some placeholder text",
-    "releases": {
-        "1.0.0": {
+    "releases": [
+        {
+            "version": "1.0.0"
             "url": "https://raw.githubusercontent.com/1337boi/placeholder-index/master/packages/stable/foo.zip"
         }
-    }
+    ]
 }
 ```
 
 Most of the fields here are self-explanatory, except for `releases`.
-It contains a dictionary of releases for that package, sorted by semantic version, as well as direct download links to the package itself.
+It contains a list of releases for that package, sorted by semantic version, as well as direct download links to the package itself.
+
+Multiple packages can also share the same definition file:
+
+```json
+{
+    {
+        "meta_version": "1.0.1",
+        "name": "foo",
+        "type": "script",
+        "branch": "stable",
+        "author": "1337boi",
+        "email": "1337boi@gmail.com",
+        "website": "https://github.com/1337boi",
+        "description": "some placeholder text",
+        "releases": [
+            {
+                "version": "1.0.0"
+                "url": "https://raw.githubusercontent.com/1337boi/placeholder-index/master/packages/stable/foo.zip"
+            }
+        ]
+    },
+    {
+        "meta_version": "1.0.1",
+        "name": "bar",
+        "type": "script",
+        "branch": "stable",
+        "author": "1337boi",
+        "email": "1337boi@gmail.com",
+        "website": "https://github.com/1337boi",
+        "description": "some placeholder text",
+        "releases": [
+            {
+                "version": "1.0.0"
+                "url": "https://raw.githubusercontent.com/1337boi/placeholder-index/master/packages/stable/bar.zip"
+            }
+        ]
+    }
+}
+```
+
