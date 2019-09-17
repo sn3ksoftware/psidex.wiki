@@ -4,7 +4,7 @@
 
 Welcome to the psidex wiki, with documentation of the namesake json-based package management system.
 
-It acts as a package metadata/distribution server for the [psiman](https://github.com/sn3ksoftware/psiman) client to pull scripts and modules from the same server, or it can link to a diffrent server for different packages.
+It acts as a package metadata/distribution server for the [psicli](https://github.com/sn3ksoftware/psicli) client to pull scripts and modules from the same server, or it can link to a diffrent server for different packages.
 
 More about this is explained in the `Structure` page of this wiki.
 
